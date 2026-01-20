@@ -1,0 +1,25 @@
+{
+    "compilerOptions": {
+        "composite": true,
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+        "skipLibCheck": true,
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "allowSyntheticDefaultImports": true,
+        "strict": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "outDir": "out/main",
+        "target": "ESNext",
+        "lib": [
+            "ESNext"
+        ]
+    },
+    "include": [
+        "src/main",
+        "src/preload",
+        "src/shared",
+        "electron.vite.config.ts"
+    ]
+}

@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Default Theme: Pro Dark (Zinc/Graphite) */
+    --bg-main: #09090b;
+    /* Zinc 950 */
+    --bg-sidebar: #040405;
+    /* Slightly darker than main */
+    --bg-item-hover: #18181b;
+    /* Zinc 900 */
+    --border-color: #27272a;
+    /* Zinc 800 */
+    --text-main: #e4e4e7;
+    /* Zinc 200 */
+    --text-muted: #a1a1aa;
+    /* Zinc 400 */
+    --text-faint: #52525b;
+    /* Zinc 600 */
+    --accent-color: #3b82f6;
+    /* Blue 500 */
+
+    /* Font Variables */
+    --font-main: 'Inter', sans-serif;
+    --font-size-base: 14px;
+
+    /* Animation Variables */
+    --pulse-color: #3b82f6;
+  }
+
+  .theme-dark {
+    /* Same as root */
+    --bg-main: #09090b;
+    --bg-sidebar: #040405;
+    --bg-item-hover: #18181b;
+    --border-color: #27272a;
+    --text-main: #e4e4e7;
+    --text-muted: #a1a1aa;
+    --text-faint: #52525b;
+    --accent-color: #3b82f6;
+  }
+
+  .theme-midnight {
+    /* OLED Black */
+    --bg-main: #000000;
+    --bg-sidebar: #050505;
+    --bg-item-hover: #171717;
+    --border-color: #333333;
+    --text-main: #ffffff;
+    --text-muted: #888888;
+    --text-faint: #444444;
+    --accent-color: #6366f1;
+  }
+
+  .theme-light {
+    /* Clean Light */
+    --bg-main: #ffffff;
+    --bg-sidebar: #f5f5f7;
+    --bg-item-hover: #e5e5e7;
+    --border-color: #d1d1d6;
+    --text-main: #1d1d1f;
+    --text-muted: #86868b;
+    --text-faint: #d2d2d7;
+    --accent-color: #007aff;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    font-size: var(--font-size-base);
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
+  }
+
+  /* Interactive Elements */
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  /* Minimalist Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 99px;
+    border: 2px solid var(--bg-main);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+@layer components {
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+  }
+}
+
+@layer utilities {
+  @keyframes pulse-slow {
+
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.7;
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes fade-out {
+    0% {
+      opacity: 1;
+    }
+
+    80% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  @keyframes pulse-charge {
+    0% {
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+      transform: scale(1);
+    }
+
+    70% {
+      box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+      transform: scale(1.02);
+    }
+
+    100% {
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes shockwave {
+    0% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+
+    100% {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 2s ease-in-out infinite;
+  }
+
+  .animate-fade-out {
+    animation: fade-out 2s ease-in-out forwards;
+  }
+
+  .animate-pulse-charge {
+    animation: pulse-charge 1.5s infinite;
+  }
+
+  .animate-shockwave {
+    animation: shockwave 0.5s ease-out forwards;
+  }
+}
+
+/* Monaco Editor Overrides */
+.monaco-editor,
+.monaco-editor .margin,
+.monaco-editor-background {
+  background-color: transparent !important;
+}
+
+.monaco-editor .minimap {
+  opacity: 0.5;
+}
+
+/* Fix for font inheritance */
+.font-inherit {
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
