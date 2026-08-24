@@ -54,46 +54,6 @@ export const RequestWorkspace: React.FC = () => {
         )
     }
 
-    const activeTab = openTabs[activeTabIndex]
-
-    // Render the active tab content
-    const renderTabContent = () => {
-        if (!activeTab) return null
-
-        if (activeTab.type === 'request') {
-            const request = findRequest(collections, activeTab.id)
-            if (!request) return <div className="flex-1 flex items-center justify-center text-[var(--text-muted)]">Request not found</div>
-
-            // Always render the RequestWorkspaceItem for the active request
-            return <RequestWorkspaceItem requestId={activeTab.id} isActive={true} />
-        } else if (activeTab.type === 'settings') {
-            const collection = findCollection(collections, activeTab.collectionId)
-            if (!collection) return <div className="flex-1 flex items-center justify-center text-[var(--text-muted)]">Collection not found</div>
-
-            return (
-                <div className="flex-1 flex flex-col bg-[var(--bg-main)] min-w-0">
-                    <div className="p-6 border-b border-[var(--border-color)] bg-[var(--bg-item-hover)]/20">
-                        <div className="flex items-center gap-2">
-                            <SettingsIcon size={18} className="text-cyan-400" />
-                            <h2 className="text-base font-bold text-[var(--text-main)]">{collection.name}</h2>
-                            <span className="text-xs text-[var(--text-muted)] uppercase tracking-wider">Settings</span>
-                        </div>
-                    </div>
-                    <div className="flex-1 overflow-y-auto custom-scrollbar p-6">
-                        <CollectionSettings
-                            collection={collection}
-                            onClose={() => closeTab(activeTabIndex)}
-                            onUpdate={(settings) => updateCollectionSettings(activeTab.collectionId, settings)}
-                            isInline={true}
-                        />
-                    </div>
-                </div>
-            )
-        }
-
-        return null
-    }
-
     // Get method color for request tabs
     const getMethodColor = (method: string) => {
         const colors: Record<string, string> = {

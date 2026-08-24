@@ -43,11 +43,8 @@ const AppContent: React.FC = () => {
     } | null>(null)
 
     const {
-        activeRequestId,
-        activeSettingsCollectionId,
         activeTabIndex,
         openTabs,
-        activeEnvironmentId,
         deleteRequest,
         deleteCollection
     } = useAppStore()

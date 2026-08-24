@@ -1,25 +1,64 @@
 {
-  "type": "module",
   "name": "rqst",
   "version": "1.0.0",
-  "description": "RQST - Advanced Request Client",
+  "description": "RQST — cliente de API desktop, rápido e offline-first, com coleções, ambientes, mapa visual e Monaco Editor.",
+  "type": "module",
   "main": "out/main/index.js",
+  "private": true,
+  "author": "Kawan Sousa dos Santos",
+  "license": "MIT",
+  "homepage": "https://github.com/kawansousa/RQST#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kawansousa/RQST.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kawansousa/RQST/issues"
+  },
+  "keywords": [
+    "api-client",
+    "rest-client",
+    "http-client",
+    "electron",
+    "react",
+    "typescript",
+    "postman-alternative",
+    "insomnia-alternative",
+    "developer-tools"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "preview": "electron-vite preview",
-    "package": "set ELECTRON_BUILDER_CACHE=%cd%\\.builder-cache&& electron-vite build && electron-builder",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "package": "npm run build && electron-builder --publish never",
+    "package:win": "npm run build && electron-builder --win --publish never",
+    "package:mac": "npm run build && electron-builder --mac --publish never",
+    "package:linux": "npm run build && electron-builder --linux --publish never",
     "postinstall": "electron-builder install-app-deps"
   },
   "build": {
     "appId": "com.rqst.app",
     "productName": "RQST",
+    "copyright": "Copyright © 2026 Kawan Sousa dos Santos",
     "directories": {
-      "output": "dist"
+      "output": "dist",
+      "buildResources": "build"
     },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
     "win": {
-      "target": "nsis",
-      "icon": "src/renderer/src/assets/logo.png"
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
     },
     "nsis": {
       "oneClick": false,
@@ -27,11 +66,45 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "RQST"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.developer-tools"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Development",
+      "maintainer": "Kawan Sousa dos Santos <92695689+kawansousa@users.noreply.github.com>"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "kawansousa",
+      "repo": "RQST"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-win-${arch}-portable.${ext}"
     }
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "@monaco-editor/react": "^4.6.0",
     "@tanstack/react-query": "^5.64.1",

@@ -23,11 +23,10 @@ interface SidebarProps {
     onDelete: (type: 'request' | 'collection', id: string, name: string) => void
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ onDelete }) => {
+export const Sidebar: React.FC<SidebarProps> = () => {
     const {
         collections,
         activeRequestId,
-        activeSettingsCollectionId,
         sidebarSelection,
         setSidebarSelection,
         setActiveRequest,
